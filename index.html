@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dublin Bay Sailing Weather</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef5f8;
+  margin: 0;
+  padding: 18px;
+  color: #17364a;
+}
+.weather {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 3px 14px #0001;
+}
+h1 { font-size: 23px; margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.item {
+  background: #edf5f8;
+  padding: 16px;
+  border-radius: 12px;
+}
+.label { font-size: 12px; color: #526b79; }
+.value { font-size: 27px; font-weight: bold; margin-top: 7px; }
+#status, footer { font-size: 12px; color: #526b79; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="weather">
+  <h1>⛵ Dublin Bay Sailing Weather</h1>
+  <div class="grid">
+    <div class="item"><div class="label">WIND SPEED</div><div class="value" id="wind">--</div></div>
+    <div class="item"><div class="label">WIND DIRECTION</div><div class="value" id="direction">--</div></div>
+    <div class="item"><div class="label">WIND GUSTS</div><div class="value" id="gust">--</div></div>
+    <div class="item"><div class="label">WAVE HEIGHT</div><div class="value" id="waves">--</div></div>
+    <div class="item"><div class="label">SEA TEMPERATURE</div><div class="value" id="temp">--</div></div>
+  </div>
+  <div id="status">Loading latest readings...</div>
+  <footer>Data: Dublin Bay Buoy and Irish Lights. Updated readings are observational and not for navigation.</footer>
+</div>
+
+<script>
+const api = "https://api.dublinbaybuoy.com/rest/v1/readings?select=timestamp,avg_wind,gust_speed,wind_dir,wave_height,water_temp&order=timestamp.desc&limit=1";
+const key = "sb_publishable_R5KkIpbiwNajUyx3I4aewQ_S4NI8hl3";
+
+function compass(degrees) {
+  if (degrees == null) return "--";
+  return ["N","NNE","NE","ENE","E","ESE","SE","SSE",
+          "S","SSW","SW","WSW","W","WNW","NW","NNW"]
+          [Math.round(degrees / 22.5) % 16];
+}
+
+function show(id, value, unit) {
+  document.getElementById(id).textContent =
+    value == null ? "--" : value + unit;
+}
+
+async function updateWeather() {
+  try {
+    const response = await fetch(api, {
+      headers: { apikey: key }
+    });
+    if (!response.ok) throw new Error("Weather feed unavailable");
+    const rows = await response.json();
+    if (!rows.length) throw new Error("No readings available");
+
+    const r = rows[0];
+    show("wind", r.avg_wind == null ? null : Number(r.avg_wind).toFixed(1), " kts");
+    show("direction", compass(r.wind_dir), "");
+    show("gust", r.gust_speed == null ? null : Number(r.gust_speed).toFixed(1), " kts");
+    show("waves", r.wave_height == null ? null : Number(r.wave_height).toFixed(1), " m");
+    show("temp", r.water_temp == null ? null : Number(r.water_temp).toFixed(1), "°C");
+
+    document.getElementById("status").textContent =
+      "Latest buoy reading: " + new Date(r.timestamp).toLocaleString("en-IE");
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Weather readings temporarily unavailable. Please try again later.";
+  }
+}
+
+updateWeather();
+setInterval(updateWeather, 15 * 60 * 1000);
+</script>
+</body>
+</html>
