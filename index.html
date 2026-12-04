@@ -57,7 +57,7 @@ const key = "sb_publishable_R5KkIpbiwNajUyx3I4aewQ_S4NI8hl3";
 
 function compass(degrees) {
   if (degrees == null) return "--";
-  return ["Aduaidh","Anoir Aduaidh","Anoir","Anoir Aneas",
+  const directions = ["Aduaidh","Anoir Aduaidh","Anoir","Anoir Aneas",
           "Aneas","Aniar Aneas","Aniar","Aniar Aduaidh"]
          const index = Math.round(((degrees % 360 + 360) % 360) / 45) % 8;
   return directions[index];
