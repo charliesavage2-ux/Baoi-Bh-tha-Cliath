@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dublin Bay Sailing Weather</title>
+<title>Aimsir Bhá Bhaile Átha Cliath</title>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -39,7 +39,7 @@ h1 { font-size: 23px; margin-top: 0; }
 </head>
 <body>
 <div class="weather">
-  <h1>⛵ Dublin Bay Sailing Weather</h1>
+  <h1>Aimsir Bhá Bhaile Átha Cliath</h1>
   <div class="grid">
     <div class="item"><div class="label">LUAS NA GAOITHE</div><div class="value" id="wind">--</div></div>
     <div class="item"><div class="label">TREO NA GAOITHE</div><div class="value" id="direction">--</div></div>
@@ -57,8 +57,8 @@ const key = "sb_publishable_R5KkIpbiwNajUyx3I4aewQ_S4NI8hl3";
 
 function compass(degrees) {
   if (degrees == null) return "--";
-  return ["N","NNE","NE","ENE","E","ESE","SE","SSE",
-          "S","SSW","SW","WSW","W","WNW","NW","NNW"]
+  return ["Aduaidh","Anoir Aduaidh","Anoir","Anoir Aneas",
+          "Aneas","Aniar Aneas","Aniar","Aniar Aduaidh"]
           [Math.round(degrees / 22.5) % 16];
 }
 
