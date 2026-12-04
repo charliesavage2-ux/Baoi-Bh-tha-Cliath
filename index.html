@@ -48,7 +48,7 @@ h1 { font-size: 23px; margin-top: 0; }
     <div class="item"><div class="label">TREOCHT NA FARRAIGE</div><div class="value" id="temp">--</div></div>
   </div>
   <div id="status">Loading latest readings...</div>
-  <footer>Data: Dublin Bay Buoy and Irish Lights. Updated readings are observational and not for navigation.</footer>
+  <footer>Sonraí: Baoi Bhá Bhaile Átha Cliath agus Soilse na hÉireann. Ná húsáid léamh aimsire don loingseoireacht</footer>
 </div>
 
 <script>
@@ -72,9 +72,9 @@ async function updateWeather() {
     const response = await fetch(api, {
       headers: { apikey: key }
     });
-    if (!response.ok) throw new Error("Weather feed unavailable");
+    if (!response.ok) throw new Error("Níl léamh aimsire ar fáill");
     const rows = await response.json();
-    if (!rows.length) throw new Error("No readings available");
+    if (!rows.length) throw new Error("Níl léamh aimsire ar fáill");
 
     const r = rows[0];
     show("wind", r.avg_wind == null ? null : Number(r.avg_wind).toFixed(1), " kts");
@@ -84,10 +84,10 @@ async function updateWeather() {
     show("temp", r.water_temp == null ? null : Number(r.water_temp).toFixed(1), "°C");
 
     document.getElementById("status").textContent =
-      "Latest buoy reading: " + new Date(r.timestamp).toLocaleString("en-IE");
+      "Léamh Aimsire is Déanaí: " + new Date(r.timestamp).toLocaleString("en-IE");
   } catch (error) {
     document.getElementById("status").textContent =
-      "Weather readings temporarily unavailable. Please try again later.";
+      "Níl léamh aimsire ar fáil go fóill. Bain triail as níos déanaí.";
   }
 }
 
